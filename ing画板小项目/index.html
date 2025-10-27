@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  .huaban {
+    width: 450px;
+    height: 300px;
+    display: grid;
+    grid-template-rows: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+
+  .grid-item:nth-child(1) {
+    background-color: pink;
+  }
+
+  .grid-item:nth-child(2) {
+    background-color: red;
+  }
+
+  .grid-item:nth-child(3) {
+    background-color: blue;
+  }
+
+  .grid-item:nth-child(4) {
+    background-color: yellow;
+  }
+
+  .grid-item:nth-child(5) {
+    background-color: green;
+  }
+
+  .grid-item:nth-child(6) {
+    background-color: orange;
+  }
+</style>
+
+<body>
+  <div class="huaban">
+    <div class="grid-item"></div>
+    <div class="grid-item"></div>
+    <div class="grid-item"></div>
+    <div class="grid-item"></div>
+    <div class="grid-item"></div>
+    <div class="grid-item"></div>
+  </div>
+  <script>
+    let selectColor = 'green';
+    //总颜色
+    const color = document.querySelector('.huaban')
+
+    // 点击一个画板的颜色
+    color.addEventListener('click', function (e) {
+
+      console.log(11)
+      let bgcolor = window.getComputedStyle(e.target).backgroundColor
+      //借鉴的，getcomputedstyle获取对象的所有样式属性
+      if (bgcolor.includes('255, 192, 203')) {
+        console.log('成功点击粉色')
+        selectColor = 'pink'
+      }
+      //很淡疼的是，他必须要rgb才可以生效
+      else if (bgcolor.includes('255, 0, 0')) {
+        selectColor = 'red';
+        console.log('成功点击红色')
+      }
+      else if (bgcolor.includes('0, 0, 255')) {
+        selectColor = 'blue';
+        console.log('成功点击蓝色')
+      }
+      else if (bgcolor.includes('255, 255, 0')) {
+        selectColor = 'yellow';
+        console.log('成功点击黄色')
+      }
+      else if (bgcolor.includes('0, 128, 0')) {
+        selectColor = 'green';
+        console.log('成功点击绿色')
+      }
+      else if (bgcolor.includes('255, 165, 0')) {
+        selectColor = 'orange';
+        console.log('成功点击橙色')
+      }
+      // console.log(event.clientX, event.clientY)
+    })
+    //总算完成了，该死的画板颜色选择功能
+
+    //接下来就是渲染模块儿了
+    //新建一个变量判断点击是否可以渲染
+    let isdraging = false
+    let body = document.querySelector('html')
+    // 点击画板的位置
+    body.addEventListener('mousemove', function (e) {
+      if (isdraging) {
+        if (e.clientX >= 450 || e.clientY >= 300) {
+          const dot = document.createElement('div')
+          dot.style.width = '20px'
+          dot.style.height = '20px'
+          dot.style.backgroundColor = selectColor
+          dot.style.position = 'absolute'
+          dot.style.left = e.clientX + 'px'
+          dot.style.top = e.clientY + 'px'
+          document.body.appendChild(dot)
+          dot.style.borderRadius = '50%'
+        }
+      }
+    })
+    body.addEventListener('mousedown', function () {
+      isdraging = true
+    })
+    body.addEventListener('mouseup', function () {
+      isdraging = false;
+    })
+  </script>
+</body>
+
+</html>
